@@ -21,6 +21,7 @@
     "battery",
     "usb",
     "emmc",
+    "modem",
     "power-key",
     "volume-keys",
     "home-key",
@@ -28,11 +29,10 @@
     "flashlight"
   ],
   "missing": [
-    "modem",
     "camera",
     "gps",
     "suspend"
   ],
   "install": "emmc",
-  "notes": "MSM8974AA (Snapdragon 800, 4x Krait 400, 32-bit armv7), 2 GB RAM, 16 GB eMMC, Adreno 330, 1080x1920 R63311 IPS/LCD panel. lk2nd-msm8974 sits in the boot partition; the Cheip OS rootfs image goes to userdata (from TWRP). Audio runs over WCD9320 (Taiko) + QDSP6 (MultiMedia1 for speaker/earpiece/headphones playback, MultiMedia2 for main handset ADC3 mic on MICBIAS3). Bluetooth scans devices, pm8xxx vibrator works, and iio-sensor-proxy reads ADSP qcom-smgr sensors (accel/gyro/mag/prox) with auto-rotation. ModemManager (/Modem/0, wwan0qmi0) detects the SIM and registers on LTE (home, packet service attached), while calls, SMS and mobile data end-to-end traffic still need testing."
+  "notes": "MSM8974AA (Snapdragon 800, 4x Krait 400, 32-bit armv7), 2 GB RAM, 16 GB eMMC, Adreno 330, 1080x1920 R63311 IPS/LCD panel. lk2nd-msm8974 sits in the boot partition; the Cheip OS rootfs image goes to userdata (from TWRP). Audio runs over WCD9320 (Taiko) + QDSP6 (MultiMedia1 for speaker/earpiece/headphones playback, MultiMedia2 for main handset ADC3 mic on MICBIAS3). Bluetooth scans devices, pm8xxx vibrator works, and iio-sensor-proxy reads ADSP qcom-smgr sensors (accel/gyro/mag/prox) with auto-rotation. ModemManager (/Modem/0, wwan0qmi0) detects the SIM and registers on LTE; calls, SMS and mobile data work. The modem reports GPS (gps-raw, gps-nmea and agps over QMI), but a fix has not been seen outdoors yet. The kernel only offers s2idle (`mem_sleep` is `[s2idle]`, CPU idle states WFI and cpu-spc) and the device package ships `/usr/libexec/cheip/cheip-sleep` for the automatic sleep, which still needs a test on the phone."
 }
