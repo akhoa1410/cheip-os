@@ -39,7 +39,33 @@ Steps in [`install.json`](install.json). Short summary:
 Tested on Pantech Sky A920S (IM-A920S / `ef65s`) with Cheip OS 0.6.40 (`linux-postmarketos-qcom-msm8974` 6.16.12):
 
 - **Works**: display (`1080x1920`, R63311 DSI + backlight), touch (`atmel_mxt_ts`), GPU (Adreno 330 / freedreno), Wi-Fi (`wlan0`), Bluetooth (`BlueZ` power on + device scan), audio (speaker, earpiece, wired headphones with automatic jack switching, main handset mic `ADC3` on `MICBIAS3` over `MultiMedia2`), ADSP sensors & auto-rotation (`qcom-smgr-accel/gyro/mag/prox` + `iio-sensor-proxy`), vibration (`pm8xxx_vib_ffmemless`), battery & charging (`max17040` + `SMB349`), USB networking (`rndis`), power/volume/home keys, touchkeys + backlight, flashlight (`white:torch`).
-- **Works**: modem (`qcom-q6v5-mss` + `ModemManager`: `/Modem/0`, `wwan0qmi0`, SIM read, LTE registration; calls, SMS and mobile data tested end to end).
+- **Works**: modem (`qcom-q6v5-mss` + `bam-dmux` + `ModemManager`). All the modem ports are detected: `/Modem/0`, `wwan0qmi0` (QMI, the primary port), `wwan0at0`/`wwan0at1` (AT) and `wwan0`…`wwan7` (net). IMEI `354012060168488`, firmware `M8974A-AAAANAZM-1.0.190113`. The SIM of VN MobiFone is read, the modem registers on home LTE (operator `45201`, access tech `lte`, packet service attached) and mobile data works (carrier address on `wwan0`, ping OK). Calls and SMS use the same registered modem (`shell/src/modem.rs`); a call was not placed again after the clean-up below.
 - **Missing**: camera, GPS, deep sleep.
   - GPS: the modem reports `gps-raw`, `gps-nmea` and `agps` as location capabilities over QMI (`mmcli -m any --location-status`), and the shell turns it on through ModemManager or `cheip-helper modem gps-on`. No fix has been seen outdoors yet.
   - Deep sleep: the kernel offers only s2idle (`mem_sleep` is `[s2idle]`; CPU idle states `WFI` and `cpu-spc`). The package now ships `cheip-sleep`, so Settings > System > Sleep with the screen off has a helper to call; it still needs a test on the phone.
+
+## Modem detail
+
+What a working modem shows (`mmcli -m any`):
+
+```
+ports: wwan0 (net), wwan0at0 (at), wwan0at1 (at), wwan0qmi0 (qmi), wwan1..wwan7 (net)
+state: registered          # or connected, with mobile data up
+power state: on
+access tech: lte
+operator name: VN MobiFone
+registration: home
+packet service state: attached
+```
+
+- NetworkManager owns the modem (`wwan0qmi0`, connection `Mobile data`) and the modem is enabled by it. `system/cheip-network.rules` lets the phone user (group `wheel`) control ModemManager through polkit, so the shell can create calls and send SMS without a password.
+- Do not replace `/etc/init.d/modemmanager`: the package `modemmanager-openrc` owns it (`command=/usr/sbin/ModemManager`).
+- A hand-made `LD_PRELOAD` quirk (`/usr/local/lib/mm-ef65s-dms-quirk.so` plus `/usr/local/libexec/modemmanager-ef65s` used by a custom `/etc/init.d/modemmanager`) was tried on this phone and made it worse: the library has undefined `glib`/`libqmi` symbols (`g_task_new`, `qmi_protocol_error_quark`), so ModemManager stayed with the modem disabled. The modem needs no quirk: the stock package reads the SIM, registers and connects.
+
+### No calls, SMS or data
+
+1. `mmcli -m any` → if `state: disabled`, the modem is off and nothing works.
+2. `nmcli radio all` → the `WWAN` column must be `enabled`. With the WWAN radio off, NetworkManager disables the whole modem, so calls and SMS stop too. Turn it back on as root: `doas nmcli radio wwan on`, or `doas mmcli -m any --enable`.
+3. If a hand-made ModemManager was installed, go back to the stock one: `doas apk fix --reinstall modemmanager-openrc`, then `doas mv /etc/init.d/modemmanager.apk-new /etc/init.d/modemmanager` and `doas rc-service modemmanager restart`.
+
+Known issue: the Cheip OS "Mobile data" switch runs `nmcli radio wwan off`, which turns the modem off and stops calls and SMS until WWAN is on again. The switch should stop only the data connection (`nmcli device disconnect wwan0qmi0`) and keep the modem registered.
