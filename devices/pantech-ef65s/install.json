@@ -1,5 +1,5 @@
 {
-  "_": "Install steps for the Pantech Vega Iron 2 / Sky A920S (IM-A920S / ef65s). lk2nd goes to the boot partition, Cheip OS to userdata, from TWRP. Android is replaced.",
+  "_": "Install steps for the Pantech Vega Pop-Up Note / Sky A920S (IM-A920S / ef65s). lk2nd goes to the boot partition, Cheip OS to userdata, from TWRP. Android is replaced.",
   "methods": {
     "emmc": {
       "name": {
@@ -12,7 +12,7 @@
       },
       "requirements": {
         "en": [
-          "Pantech Vega Iron 2 (IM-A920S / ef65s) with unlocked bootloader and TWRP recovery",
+          "Pantech Vega Pop-Up Note (IM-A920S / ef65s) with unlocked bootloader and TWRP recovery",
           "A full TWRP backup off the phone (efs, modemst1, modemst2, rawdata, recovery, boot)",
           "A USB data cable and adb (or a microSD card / USB OTG) for flashing"
         ],
