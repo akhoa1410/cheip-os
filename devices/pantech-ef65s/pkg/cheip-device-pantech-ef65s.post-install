@@ -7,6 +7,6 @@ fi
 mkdir -p /var/lib/cheip
 touch /var/lib/cheip/bootfix-rebooted
 if [ ! -s /var/lib/cheip/devname ]; then
-	printf 'Sky A920S\n' > /var/lib/cheip/devname
+	printf 'Pantech Vega Pop-Up Note\n' > /var/lib/cheip/devname
 fi
 exit 0

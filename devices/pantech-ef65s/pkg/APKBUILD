@@ -1,8 +1,8 @@
-# Device fixes for Cheip OS on Pantech Sky A920S (IM-A920S / ef65s)
+# Device fixes for Cheip OS on Pantech Vega Pop-Up Note (IM-A920S / ef65s)
 pkgname=cheip-device-pantech-ef65s
 pkgver=0.1
 pkgrel=0
-pkgdesc="Cheip OS: Pantech Sky A920S (pantech-ef65s) device fixes"
+pkgdesc="Cheip OS: Pantech Vega Pop-Up Note (pantech-ef65s) device fixes"
 url="https://github.com/cheipstudio-cmyk/cheip-os"
 arch="noarch"
 license="GPL-3.0-or-later"
