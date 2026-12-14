@@ -28,7 +28,7 @@ index 0000000..1111111
 +#include <dt-bindings/sound/qcom,q6asm.h>
 +
 +/ {
-+	model = "Pantech Vega Iron 2 (IM-A920S)";
++	model = "Pantech Vega Pop-Up Note (IM-A920S)";
 +	compatible = "pantech,ef65s", "qcom,msm8974";
 +	chassis-type = "handset";
 +

@@ -61,7 +61,7 @@ index 0000000..1111111
 +};
 +
 +&lk2nd {
-+	model = "Pantech Vega Iron 2 (IM-A920S)";
++	model = "Pantech Vega Pop-Up Note (IM-A920S)";
 +	compatible = "pantech,ef65s";
 +
 +	lk2nd,dtb-files = "msm8974-pantech-ef65s";
