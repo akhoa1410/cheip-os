@@ -1,6 +1,6 @@
-# Pantech Vega Iron 2 / Sky A920S (`pantech-ef65s`)
+# Pantech Vega Pop-Up Note / Sky A920S (`pantech-ef65s`)
 
-Pantech Vega Iron 2 (IM-A920S / `ef65s`): Snapdragon 800 (MSM8974AA, 4x Krait 400, 32-bit `armv7`), 2 GB RAM, 16 GB internal eMMC, Adreno 330 GPU, 1080×1920 R63311 IPS/LCD panel, WCD9320 (Taiko) audio codec over SLIMbus/QDSP6.
+Pantech Vega Pop-Up Note (IM-A920S / `ef65s`): Snapdragon 800 (MSM8974AA, 4x Krait 400, 32-bit `armv7`), 2 GB RAM, 16 GB internal eMMC, Adreno 330 GPU, 1080×1920 R63311 IPS/LCD panel, WCD9320 (Taiko) audio codec over SLIMbus/QDSP6.
 
 ## Install
 
