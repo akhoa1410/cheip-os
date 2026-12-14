@@ -1,0 +1,38 @@
+{
+  "name": "Pantech Vega Iron 2 (IM-A920S)",
+  "codename": "pantech-ef65s",
+  "arch": "armv7",
+  "pmos_device": "pantech-ef65s",
+  "status": "port",
+  "maintainer": "akhoa1410",
+  "tested": "0.6.40",
+  "works": [
+    "display",
+    "touch",
+    "gpu",
+    "wifi",
+    "bluetooth",
+    "audio",
+    "headphone-jack",
+    "sensors",
+    "rotation",
+    "vibration",
+    "charging",
+    "battery",
+    "usb",
+    "emmc",
+    "power-key",
+    "volume-keys",
+    "home-key",
+    "touch-keys",
+    "flashlight"
+  ],
+  "missing": [
+    "modem",
+    "camera",
+    "gps",
+    "suspend"
+  ],
+  "install": "emmc",
+  "notes": "MSM8974AA (Snapdragon 800, 4x Krait 400, 32-bit armv7), 2 GB RAM, 16 GB eMMC, Adreno 330, 1080x1920 R63311 IPS/LCD panel. lk2nd-msm8974 sits in the boot partition; the Cheip OS rootfs image goes to userdata (from TWRP). Audio runs over WCD9320 (Taiko) + QDSP6 (MultiMedia1 for speaker/earpiece/headphones playback, MultiMedia2 for main handset ADC3 mic on MICBIAS3). Bluetooth scans devices, pm8xxx vibrator works, and iio-sensor-proxy reads ADSP qcom-smgr sensors (accel/gyro/mag/prox) with auto-rotation. ModemManager (/Modem/0, wwan0qmi0) detects the SIM and registers on LTE (home, packet service attached), while calls, SMS and mobile data end-to-end traffic still need testing."
+}
